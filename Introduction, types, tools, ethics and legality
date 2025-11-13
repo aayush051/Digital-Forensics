@@ -1,0 +1,68 @@
+So, DF is Digital Forensics and IR is Incident Response. It is put together because a digital forensic expert needs to have understanding of incident response as well. In order to define attacks and malicious activities, a DFIR expert must know about attacks, defense mechanisms, storage systems, and understand the reportings of the incident response team such as incident and system logs.
+Let’s say a company detects unusual outbound traffic. For example-
+A DFIR analyst might do the following:
+IR: Quarantine the affected machine (to stop exfiltration).
+DF: Create a forensic image of its disk & RAM.
+DF: Examine logs, registry, and memory for malware traces.
+IR: Identify other infected systems and patch vulnerabilities.
+DF: Write a timeline of events (initial access → execution → persistence).
+IR: Produce recommendations to prevent recurrence.
+
+Some roles that I could encounter in this field are forensic analyst, incident responder, threat hunter, malware analyst and SOC analyst.
+
+A DFIR expert must be sound in using various tools and must have technical depth (system internals, file systems, networks), investigative rigor(legal chain of custody, documentation), strategic impact (helping organisations recover or improve defenses).
+
+While this is the case for a DFIR, I'll be primarily be focusing on digital forensics; later moving to incident response. 
+
+Digital Forensics is a vast field and it comprises- computer forensics, mobile device forensics, network forensics, cloud forensics, memory (volatile) forensics, malware forensics, web & database forensics, IoT & embedded system forensics, cloud-native/virtual forensics, email-document & artifact forensics and social media & OSINT forensics. I'll briefly dive into some types.
+Computer Forensics: The data source for this are personal computers, laptops and similar workstations and servers. This type of forensics focuses on recovering and analysing data stored on drives and memory. Some computer based evidence could be deleted files and folders, OS logs, registry, event viewer data, file system metadata. These evidences can be collected and analysed using tools like Autopsy, FTK Imager, EnCase, X-Ways, Magnet AXIOM.
+Mobile Device Forensics: Focuses on smartphones, tablets, sim cards and some wearables and the goal is to extract user and system data. Some common evidences could be call logs, SMS, contacts, app data, GPS, WIFI connections, photos/videos, cloud sync tokens. Tools like Cellebrite UFED, Magnet AXIOM Mobile, Oxygen Forensic Suite are commonly used to extract and analyse these evidences.
+Network Forensics: Focuses on capturing and analyzing network traffic in real-time or from packet captures (PCAPs).The goal is to identify intrusions, exfiltration, and attacker communication.
+Common Evidence:
+Suspicious IP connections or protocols
+DNS tunneling or beaconing behavior
+Payloads inside TCP/UDP streams
+Network metadata for timelines
+Tools: Wireshark, Zeek (Bro), Suricata, NetworkMiner
+Memory (Volatile) Forensics: The main focus is live memory (RAM) and system state at runtime. The goal is to identify in-memory malware, injected code, or encryption keys.
+Common Evidence:
+Running processes and threads
+Loaded DLLs, kernel modules
+Network connections (in RAM)
+Cryptographic material (keys, passwords)
+Suspicious hooks or injected code
+Tools: Volatility, Rekall, Redline
+
+I'll only list the common tools used for few more types of digital forensics listed above because I dont want to go into too much details with this and move on.
+Cloud Forensics: AWS CLI, CloudTrail, Azure Sentinel, Magnet AXIOM Cloud, Velociraptor
+Malware Forensics / Reverse Engineering: IDA Pro, Ghidra, x64dbg, OllyDbg, PEiD, Cuckoo Sandbox
+Web & Database Forensics: Burp Suite, SQLRecon, log2timeline, Autopsy (web artifacts)
+Email, Document & Artifact Forensics: MailXaminer, FTK, Autopsy, ExifTool
+Social Media & OSINT Forensics: Maltego, SpiderFoot, OSINT Framework
+
+Next, I'll move to other topics for the day starting with Ethics in Digital Forensics. As per my understanding, ethics here refers to the responsibility, integrity and impartiality. The core ethical principals that I stumbled upon are mainly the three mentioned above with addition to objectivity, confidentiality, competence, transparency and accountability. If a digital forensics expert commits ethical breaches, it can invalidate the entire investigation. I remember my professor mentioning there is no government body that registers digital forensics expert in Australia but different certification through organisations such as ISFCE, HTCIA, IACIS, ACS are highly regarded in terms of presenting ethicality and expertise in the court.
+
+The next topic for today is chain of custody or in other words, documentation trail showing who had access to evidence, when, for what reasonand what was done to the evidence. This is extremely important when it comes to evidence and its admissibility in court because any break in this documentation means the evidence is unreliable and tampered. The key elements in CoC are Evidence ID, Description, Date/Time of Acquisition, Collector Name/Signature, Method of Acquisition, Storage Location and Transfers Logged. What I understand is, when handling evidence, I need to document everything, use hashes to verify evidence integrity, secure evidence physically, minimize handling and always work on copies so as to avoid tampering the original evidence.
+
+Legality is different from ethics; ethics are not bound to law whereas legality directly related to what is and is not legal. In digital forensics, from what I have learned, I would say there are 5 most important legal foundations- Authorization, Admissibility, Privacy & Data Protection, Data Retention & Disclosure and Expert Witness Role (legal). In brief, the foundations above are shortly discussed below:
+Athorization:
+There must be proper legal authority:
+A search warrant (criminal cases)
+Written consent from owner (corporate/internal cases)
+Incident response authorization from management
+Admissibility:
+Evidence must be collected and handled in a way that courts trust:
+Provenance (where it came from)
+Integrity (hashes unchanged)
+Reproducibility (another examiner can verify results)
+Privacy & Data Protection:
+In Australia → Privacy Act 1988 (Cth)
+Also consider GDPR (EU), HIPAA (US), or local laws depending on jurisdiction.
+Accessing personal or unrelated data beyond the scope of the warrant violates privacy laws.
+Data Retention & Disclosure:
+Forensic analysts must store and destroy evidence per case policy and may only disclose it under legal direction.
+Expert Witness Role:
+As a DFIR expert, I may have to testify and in that I must:
+Explain technical findings clearly to non-experts (judges, lawyers)
+Remain objective — not advocate for one side
+Be prepared to defend methodology and tool accuracy
